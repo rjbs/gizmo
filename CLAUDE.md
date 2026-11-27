@@ -1,5 +1,12 @@
 # Gizmo
 
+## Writing
+
+Everything written for Gizmo's site, its doc comments included, follows
+imprint's style guide, which every Semiotic Systems site shares:
+
+@../semiotic-imprint/STYLE.md
+
 ## The Go learning booklet
 
 `doc/web/docs/learning/` is a booklet that teaches Go by way of Gizmo and the
@@ -44,9 +51,3 @@ When writing unit content:
 - Every example is real code from Gizmo, TaskMaster, Jiggle, or Juke where
   such code exists.  Cite it by file and line, and name the commits the unit
   was written against.
-- Headings are in sentence case, as are titles and menu entries: "Code
-  tour", not "Code Tour".  A proper noun keeps its capital, and the word
-  after a colon does not get one.  A unit is titled "2. Types, methods, and
-  errors", with no "Unit", though prose still says "Unit 2".
-- American spelling ("color", "canceled"), and the serial comma: "Snap,
-  Crackle, and Pop".
