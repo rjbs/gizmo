@@ -31,9 +31,9 @@ Before committing, check the unit against the code: every file and line
 range in the code tour, every claim about what the code does, and every
 exercise, which you should try and then undo.
 
-Add the unit to the Learning section of the `nav` in `doc/web/mkdocs.yml`,
-and make its heading in the syllabus a link to it.  Then run
-`doc/web/build.sh`, which builds the site strictly and fails on a broken
-link.
+Add the unit to the Learning Go from Gizmo section of the `nav` in
+`doc/web/mkdocs.yml`, and make its heading in the syllabus a link to it.
+Then run `doc/web/build.sh`, which builds the site strictly and fails on a
+broken link.
 
 Commit the new unit.

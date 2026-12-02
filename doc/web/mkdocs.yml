@@ -6,8 +6,8 @@ INHERIT: ../../../semiotic-imprint/config/sectioned.yml
 
 site_name: Gizmo
 site_description: >-
-  Gizmo, a library for writing JMAP servers in Go: its reference manual, and
-  a booklet that teaches Go by way of it.
+  Gizmo, a library for writing JMAP servers in Go: its API reference, and a
+  booklet that teaches Go by way of it.
 
 # The 404 page can be served at any depth, so it alone needs the site's path
 # to find its style sheets, and it takes that from here.  Every other page
@@ -44,19 +44,19 @@ theme:
 # must a new package, and prepare fails until it is.
 nav:
   - Home: index.md
-  - Manual:
-    - manual/index.md
-    - auth: manual/auth.md
-    - blob: manual/blob.md
-    - client: manual/client.md
-    - httpd: manual/httpd.md
-    - internal/bakery: manual/internal/bakery.md
-    - jmap: manual/jmap.md
-    - jmaptest: manual/jmaptest.md
-    - push: manual/push.md
-    - sqlitekit: manual/sqlitekit.md
-    - std: manual/std.md
-  - Learning:
+  - API reference:
+    - reference/index.md
+    - auth: reference/auth.md
+    - blob: reference/blob.md
+    - client: reference/client.md
+    - httpd: reference/httpd.md
+    - internal/bakery: reference/internal/bakery.md
+    - jmap: reference/jmap.md
+    - jmaptest: reference/jmaptest.md
+    - push: reference/push.md
+    - sqlitekit: reference/sqlitekit.md
+    - std: reference/std.md
+  - Learning Go from Gizmo:
     - learning/index.md
     - 1. Go as a language: learning/unit-01-go-language.md
     - Questions & answers: learning/questions.md

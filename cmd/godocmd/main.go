@@ -1,8 +1,8 @@
 // Command godocmd writes a module's package documentation as Markdown, one
 // page per package and an index of them, for a Zensical site to build into
-// its manual.  It is what pkg.go.dev shows, made a part of the project's own
-// site, so that the manual can link to the rest of the site and the rest of
-// the site to it.
+// its API reference.  It is what pkg.go.dev shows, made a part of the
+// project's own site, so that the reference can link to the rest of the
+// site and the rest of the site to it.
 //
 // Usage:
 //
@@ -21,10 +21,10 @@
 // or [jmap.Call], goes to the page and anchor for that name if its package
 // is one being documented, to the URL given for it by -link if its import
 // path begins with one given there, and otherwise to pkg.go.dev.  -link may
-// be given more than once, and its URL is the base of that module's manual
-// on its own site, so that a project built on Gizmo could give
+// be given more than once, and its URL is the base of that module's API
+// reference on its own site, so that a project built on Gizmo could give
 //
-//	-link github.com/rjbs/gizmo=https://semiotic.systems/gizmo/manual/
+//	-link github.com/rjbs/gizmo=https://semiotic.systems/gizmo/reference/
 //
 // If -source is given, each declaration links to its definition, at the
 // URL made by appending the file's path within the module and #L and the
@@ -68,7 +68,7 @@ type listedPackage struct {
 // page is one package to document, and where its page goes.
 type page struct {
 	pkg  listedPackage
-	rel  string // the page's path within the manual, without ".md"
+	rel  string // the page's path within the reference, without ".md"
 	docs *doc.Package
 	fset *token.FileSet
 
@@ -79,7 +79,7 @@ type page struct {
 }
 
 // linkFlag collects the -link options, mapping an import path prefix to the
-// base URL of its manual.
+// base URL of its API reference.
 type linkFlag map[string]string
 
 func (l linkFlag) String() string { return "" }
@@ -97,7 +97,7 @@ func main() {
 	out := flag.String("out", "", "the directory to write pages into")
 	source := flag.String("source", "", "the URL of the module's source, for links to definitions")
 	links := linkFlag{}
-	flag.Var(links, "link", "the URL of the manual for an import path prefix, as PATH=URL")
+	flag.Var(links, "link", "the URL of the API reference for an import path prefix, as PATH=URL")
 	flag.Parse()
 
 	if *out == "" {

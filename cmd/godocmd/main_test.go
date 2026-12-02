@@ -9,7 +9,7 @@ import (
 // to the package or symbol named by importPath, recv and name, as in
 // [comment.DocLink], and compares the URL made against want.  The pages
 // being written are those of a module example.com/m with packages auth,
-// jmap and internal/bakery, and Gizmo's manual is given by -link.
+// jmap and internal/bakery, and Gizmo's API reference is given by -link.
 func checkLink(t *testing.T, from, importPath, recv, name, want string) {
 	t.Helper()
 
@@ -21,7 +21,7 @@ func checkLink(t *testing.T, from, importPath, recv, name, want string) {
 	w := &writer{
 		page:  pages["example.com/m/"+from],
 		pages: pages,
-		links: linkFlag{"github.com/rjbs/gizmo": "https://semiotic.systems/gizmo/manual/"},
+		links: linkFlag{"github.com/rjbs/gizmo": "https://semiotic.systems/gizmo/reference/"},
 	}
 
 	link := &comment.DocLink{ImportPath: importPath, Recv: recv, Name: name}
@@ -41,9 +41,9 @@ func TestLinkURL(t *testing.T) {
 	checkLink(t, "auth", "example.com/m/internal/bakery", "", "", "internal/bakery.md")
 
 	checkLink(t, "auth", "github.com/rjbs/gizmo/jmap", "", "Call",
-		"https://semiotic.systems/gizmo/manual/jmap/#Call")
+		"https://semiotic.systems/gizmo/reference/jmap/#Call")
 	checkLink(t, "auth", "github.com/rjbs/gizmo/internal/bakery", "", "",
-		"https://semiotic.systems/gizmo/manual/internal/bakery/")
+		"https://semiotic.systems/gizmo/reference/internal/bakery/")
 
 	checkLink(t, "auth", "net/http", "", "Handler", "https://pkg.go.dev/net/http#Handler")
 	checkLink(t, "auth", "github.com/rjbs/gizmoid", "", "X", "https://pkg.go.dev/github.com/rjbs/gizmoid#X")
